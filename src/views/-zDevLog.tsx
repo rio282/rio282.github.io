@@ -20,7 +20,7 @@ export default function DevLog() {
     const [headings, setHeadings] = useState<Heading[]>([])
 
     const navigate = useNavigate()
-    const goToHeading = (id) => {
+    const goToHeading = (id: string) => {
         navigate(`?section=${id}`)
 
         document.getElementById(id)?.scrollIntoView({
