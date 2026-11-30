@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { useNavigate } from "react-router-dom"
 import { motion } from "framer-motion"
 import { FolderGit2 } from "lucide-react"
 import heartRateWebUiImage from "../assets/img/devlog/heart-rate-web-ui.png"
@@ -17,6 +18,15 @@ type Heading = {
 export default function DevLog() {
     const contentRef = useRef<HTMLElement>(null)
     const [headings, setHeadings] = useState<Heading[]>([])
+
+    const navigate = useNavigate()
+    const goToHeading = (id) => {
+        navigate(`?section=${id}`)
+
+        document.getElementById(id)?.scrollIntoView({
+            behavior: "smooth",
+        })
+    }
 
     useEffect(() => {
         const content = contentRef.current
@@ -108,8 +118,8 @@ export default function DevLog() {
                                     }
                                 >
                                     <a
-                                        href={`#${heading.id}`}
-                                        className="text-muted-foreground transition-colors hover:text-foreground"
+                                        className="text-muted-foreground transition-colors hover:text-foreground hover:cursor-pointer"
+                                        onClick={() => goToHeading(heading.id)}
                                     >
                                         {heading.level === 3 ? "↳ " : ""}
                                         {heading.text}
@@ -2148,7 +2158,8 @@ export default function DevLog() {
                                         <i>
                                             "Maybe summarise some parts,
                                             especially technical stuff. You
-                                            could just use more images for example."
+                                            could just use more images for
+                                            example."
                                         </i>
                                     </li>
                                 </ul>
