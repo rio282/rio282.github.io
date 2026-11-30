@@ -2181,12 +2181,12 @@ export default function DevLog() {
                             id="sprint-3"
                             className="scroll-mt-8 space-y-8"
                         >
-                            <h2 className="mb-2 border-b border-border pb-3 text-3xl font-semibold tracking-tight text-foreground">
+                            <h2 className="mb-2 text-3xl font-semibold tracking-tight text-foreground">
                                 Sprint 3 — Research, Team Structure &
                                 Documentation
                             </h2>
 
-                            <p className="border-t border-border text-sm text-muted-foreground">
+                            <p className="border-t border-border text-sm text-muted-foreground pt-2">
                                 Last edited:{" "}
                                 {new Date(
                                     "30 november 2026"
