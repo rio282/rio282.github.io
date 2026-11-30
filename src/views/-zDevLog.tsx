@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { motion } from "framer-motion"
-import { FolderGit2 } from "lucide-react"
+import { Check, FolderGit2 } from "lucide-react"
 import heartRateWebUiImage from "../assets/img/devlog/heart-rate-web-ui.png"
 import heartRateWebUiWithHandImage from "../assets/img/devlog/heart-rate-web-ui-with-hand.png"
 import heartRateEspWithHandImage from "../assets/img/devlog/heart-rate-esp-with-hand.png"
@@ -2533,6 +2533,44 @@ export default function DevLog() {
                                     <li>
                                         Continue improving team coordination and
                                         documentation.
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div className="space-y-4">
+                                <h3 className="text-xl font-semibold text-foreground">
+                                    Applied Feedback
+                                </h3>
+
+                                <p className="text-muted-foreground">
+                                    This is the feedback that I had gotten from
+                                    my learning group, and already implemented:
+                                </p>
+
+                                <ul className="space-y-2 text-muted-foreground">
+                                    <li className="flex items-start gap-2">
+                                        <Check className="mt-1 h-4 w-4 shrink-0 text-green-500" />
+                                        <span>
+                                            Use more images, make the devlog
+                                            more visual instead of story-like.
+                                        </span>
+                                    </li>
+                                    <li className="flex items-start gap-2">
+                                        <Check className="mt-1 h-4 w-4 shrink-0 text-green-500" />
+                                        <span>
+                                            Show GitLab statistics to prove that
+                                            more work was documented.
+                                        </span>
+                                    </li>
+                                    <li className="flex items-start gap-2">
+                                        <Check className="mt-1 h-4 w-4 shrink-0 text-green-500" />
+                                        <span>
+                                            Show comparison screenshots of work
+                                            your research so the user gets an
+                                            overview. An explanation would be
+                                            too technical/complex for a regular
+                                            reader.
+                                        </span>
                                     </li>
                                 </ul>
                             </div>
