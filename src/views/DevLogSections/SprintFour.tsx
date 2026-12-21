@@ -214,7 +214,17 @@ export function SprintFour() {
                     interactions. This resulted in a redesigned concept:
                 </p>
 
-                <ExpoFlowDiagram />
+                <div className="my-6">
+                    <p className="mb-3 text-center text-sm text-muted-foreground">
+                        <span className="font-medium text-foreground">
+                            Interactive diagram:
+                        </span>{" "}
+                        Hover over the boxes to explore the reasoning behind
+                        each phase.
+                    </p>
+
+                    <ExpoFlowDiagram />
+                </div>
 
                 <p className="text-muted-foreground">
                     During the conversation, text and selected images are
