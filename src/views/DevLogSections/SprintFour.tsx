@@ -1,5 +1,7 @@
 // TODO: add sprint 4 image imports
 import proofOfConceptImage from "../../assets/img/devlog/poc.png"
+import { Diagram } from "../../components/mermaid/Diagram.tsx"
+import { ExpoFlowDiagram } from "../../components/mermaid/ExpoFlowDiagram.tsx"
 
 const images = {
     sensorSetup: "",
@@ -9,6 +11,7 @@ const images = {
     dashboard: "",
     interactionReplay: "",
     camera: "",
+    researchUI: "",
 }
 
 function DevlogImage({
@@ -137,29 +140,43 @@ export function SprintFour() {
                 </figure>
 
                 <p className="text-muted-foreground">
-                    After confirming that the proof of concept worked, I adapted
-                    and integrated it into our project.
+                    After confirming that the proof of concept worked as
+                    intended, I adapted and integrated it into our project.
                 </p>
 
                 <p className="text-muted-foreground">
                     The system now works through dedicated research sessions:
                 </p>
 
-                <ol className="list-inside list-decimal space-y-2 text-muted-foreground">
-                    <li>A research session starts.</li>
-                    <li>
-                        The system spends approximately 60 seconds establishing
-                        the user's baseline.
-                    </li>
-                    <li>
-                        Mood and physiological state estimates become available.
-                    </li>
-                    <li>The baseline resets for each new session.</li>
-                </ol>
+                <Diagram
+                    chart={`
+                        flowchart TD
+                            A([Start Research Session])
+                            B[Establish Baseline<br/>~60 seconds]
+                            C[Estimate Mood &<br/>Physiological State Continuously]
+                            D([End Session])
+                
+                            A --> B
+                            B --> C
+                            C --> D
+                            D -.->|New session| A
+                
+                            classDef startEnd fill:#16a34a,color:#fff,stroke:#15803d
+                            classDef process fill:#64748b,color:#fff,stroke:#475569
+                
+                            class A,D startEnd
+                            class B,C process
+                    `}
+                />
+                <DevlogImage
+                    src={images.researchUI}
+                    alt="Research Session Form UI"
+                    caption="Research Form for Parcticipants"
+                />
 
                 <DevlogImage
                     src={images.pipeline}
-                    alt="Mermaid diagram of the integrated physiological pipeline"
+                    alt="Diagram of the integrated physiological pipeline"
                     caption="Integrated physiological pipeline"
                 />
             </div>
@@ -167,52 +184,41 @@ export function SprintFour() {
             {/* Expo Idea */}
             <div className="space-y-4">
                 <h3 className="text-xl font-semibold text-foreground">
-                    Expo Idea Finalization
+                    Dark Tech Exposition Idea Finalization
                 </h3>
 
                 <p className="text-muted-foreground">
-                    User testing revealed an important weakness in our original
-                    concept: Reachy Mini lacked a clear incentive to provoke
-                    meaningful interactions. Simply discussing and reporting
-                    someone's mood wasn't enough.
+                    User testing exposed a major weakness in our original
+                    concept:
+                    <br />
+                    <strong className="block text-center">
+                        There was no clear incentive for users to engage deeply
+                        with Reachy.
+                    </strong>
                 </p>
 
                 <p className="text-muted-foreground">
-                    I pushed the team to revisit the concept. After an extended
-                    brainstorming session, we developed a more defined
-                    interaction:
+                    Reachy mainly offered ordinary conversations and reported
+                    the user's mood when asked. Its subtle changes in speaking
+                    pace and volume were not noticeable enough to make the
+                    interaction meaningful.
                 </p>
 
-                <ol className="list-inside list-decimal space-y-2 text-muted-foreground">
-                    <li>
-                        <strong>Establish baseline:</strong> Reachy introduces
-                        itself and establishes the user's physiological
-                        baseline.
-                    </li>
-                    <li>
-                        <strong>Provoke:</strong> Reachy asks three difficult
-                        and potentially sensitive questions.
-                    </li>
-                    <li>
-                        <strong>Interpret:</strong> Using conversational and
-                        biometric data, Reachy identifies the most sensitive
-                        topic.
-                    </li>
-                    <li>
-                        <strong>Escalate:</strong> Reachy challenges the user's
-                        opinions and deliberately twists their words.
-                    </li>
-                </ol>
+                <p className="text-muted-foreground">
+                    <i>I had to push the team to revisit the concept.</i>
+                </p>
 
-                <DevlogImage
-                    src={images.expoFlow}
-                    alt="Overview of the revised expo interaction"
-                    caption="Revised expo interaction flow"
-                />
+                <p className="text-muted-foreground">
+                    We held a brainstorming and ideation session to explore how
+                    Reachy could create more meaningful and provocative
+                    interactions. This resulted in a redesigned concept:
+                </p>
+
+                <ExpoFlowDiagram />
 
                 <p className="text-muted-foreground">
                     During the conversation, text and selected images are
-                    collected. These moments will later be used for Reachy's
+                    collected. These moments will later be used in Reachy's
                     follow-up messages, forming part of the project's simulated
                     blackmail and harassment concept.
                 </p>
