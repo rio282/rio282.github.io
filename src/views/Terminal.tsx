@@ -8,7 +8,16 @@ type CommandOutput = {
     lines: string[]
 }
 
-const commands = ["help", "about", "projects", "skills", "cv", "devlog", "ls", "clear"]
+const commands = [
+    "help",
+    "about",
+    "projects",
+    "skills",
+    "cv",
+    "devlog",
+    "ls",
+    "clear",
+]
 
 const commandDescriptions: Record<string, string> = {
     help: "show available commands",
