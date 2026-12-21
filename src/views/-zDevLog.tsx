@@ -98,7 +98,7 @@ export default function DevLog() {
     }, [])
 
     return (
-        <PageShell path="~/-zdevlog" title="DevLog" width="4xl">
+        <PageShell path="~/-zdevlog" title="DevLog" width="reading">
             {/* Automatically generated Table of Contents */}
             <nav className="mb-8 rounded-3xl border border-border bg-secondary/90 p-5 md:p-6">
                 <h2 className="mb-4 text-lg font-semibold text-foreground">

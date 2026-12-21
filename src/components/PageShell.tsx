@@ -8,7 +8,8 @@ type PageShellProps = {
     icon?: LucideIcon
     /** Controls shown on the right of the title row. */
     actions?: ReactNode
-    width?: "4xl" | "6xl" | "7xl"
+    /** `reading`: a narrower column for long text. */
+    width?: "reading" | "wide"
     children: ReactNode
 }
 
@@ -17,12 +18,12 @@ export default function PageShell({
     title,
     icon: Icon = FolderGit2,
     actions,
-    width = "7xl",
+    width = "wide",
     children,
 }: PageShellProps) {
     return (
         <div
-            className={`mx-auto px-4 py-6 sm:px-6 md:p-10 ${{ "4xl": "max-w-4xl", "6xl": "max-w-6xl", "7xl": "max-w-7xl" }[width]}`}
+            className={`mx-auto px-4 py-6 sm:px-6 md:p-10 ${width === "reading" ? "max-w-5xl" : "max-w-[88rem]"}`}
         >
             <motion.div
                 initial={{ opacity: 0, y: 10 }}
