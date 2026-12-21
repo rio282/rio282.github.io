@@ -305,7 +305,7 @@ export default function Terminal() {
             <div
                 ref={terminalRef}
                 onClick={focusTerminal}
-                className="h-162.5 overflow-y-auto rounded-2xl border border-border bg-secondary/85 font-mono text-sm text-secondary-foreground shadow-sm"
+                className="h-[60dvh] min-h-80 overflow-y-auto md:h-162.5 rounded-2xl border border-border bg-secondary/85 font-mono text-sm text-secondary-foreground shadow-sm"
             >
                 {/* window bar */}
                 <div className="sticky top-0 z-10 flex items-center gap-2 border-b border-border bg-secondary px-4 py-3">
@@ -357,9 +357,7 @@ export default function Terminal() {
 
                             <div className="mt-2 whitespace-pre-wrap">
                                 {output.lines.map((line, lineIndex) => (
-                                    <div key={lineIndex}>
-                                        {line || " "}
-                                    </div>
+                                    <div key={lineIndex}>{line || " "}</div>
                                 ))}
                             </div>
                         </div>
@@ -398,8 +396,7 @@ export default function Terminal() {
                 </span>
 
                 <span>
-                    <kbd className="font-mono text-foreground">↑↓</kbd>{" "}
-                    history
+                    <kbd className="font-mono text-foreground">↑↓</kbd> history
                 </span>
 
                 <span>

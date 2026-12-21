@@ -22,7 +22,7 @@ export default function PageShell({
 }: PageShellProps) {
     return (
         <div
-            className={`mx-auto p-10 ${width === "6xl" ? "max-w-6xl" : "max-w-7xl"}`}
+            className={`mx-auto px-4 py-6 sm:px-6 md:p-10 ${width === "6xl" ? "max-w-6xl" : "max-w-7xl"}`}
         >
             <motion.div
                 initial={{ opacity: 0, y: 10 }}
@@ -35,8 +35,8 @@ export default function PageShell({
                 </div>
 
                 {title && (
-                    <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-                        <h1 className="text-5xl font-bold tracking-tight text-foreground">
+                    <div className="mb-6 flex flex-wrap md:mb-8 items-end justify-between gap-4">
+                        <h1 className="text-4xl font-bold md:text-5xl tracking-tight text-foreground">
                             {title}
                         </h1>
 

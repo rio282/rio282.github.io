@@ -10,7 +10,7 @@ import DevLog from "./views/-zDevLog.tsx"
 
 export default function App() {
     return (
-        <div className="relative isolate flex h-screen w-screen gap-3 overflow-hidden p-3 text-foreground">
+        <div className="relative isolate flex h-dvh w-screen flex-col gap-3 overflow-hidden p-3 text-foreground md:flex-row">
             {/* The scene behind every glass surface. */}
             <div
                 aria-hidden

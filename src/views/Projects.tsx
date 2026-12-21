@@ -35,8 +35,8 @@ export default function Projects() {
 
     return (
         <PageShell path="~/projects" title="Projects">
-            <div className="flex items-start gap-8">
-                <div className="min-w-0 flex-1 overflow-hidden rounded-2xl border border-border bg-secondary/70">
+            <div className="flex flex-col items-stretch gap-6 lg:flex-row lg:items-start lg:gap-8">
+                <div className="min-w-0 flex-1 overflow-x-auto rounded-2xl border border-border bg-secondary/70">
                     <table className="w-full border-collapse text-sm">
                         <thead>
                             <tr className="border-b border-border text-left text-xs tracking-wider text-muted-foreground uppercase">
@@ -73,7 +73,7 @@ export default function Projects() {
                                         </td>
 
                                         <td className="px-4 py-3">
-                                            <div className="flex items-center gap-2">
+                                            <div className="flex flex-wrap items-center gap-2">
                                                 {project.skills.map((skill) => (
                                                     <span
                                                         key={skill.name}
@@ -98,7 +98,7 @@ export default function Projects() {
                 {selectedProject && (
                     <motion.div
                         key={selectedProject.name}
-                        className="w-96 shrink-0"
+                        className="w-full shrink-0 lg:w-96"
                         initial={{ opacity: 0, x: 10 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.3 }}

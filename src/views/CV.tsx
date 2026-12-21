@@ -10,12 +10,12 @@ export default function CV() {
             title="Curriculum Vitae"
             actions={
                 <>
-                    <GlassButton
-                        asChild
-                        size="lg"
-                        icon={<ExternalLink />}
-                    >
-                        <a href={CVNonAnonymizedVer} target="_blank" rel="noreferrer">
+                    <GlassButton asChild size="lg" icon={<ExternalLink />}>
+                        <a
+                            href={CVNonAnonymizedVer}
+                            target="_blank"
+                            rel="noreferrer"
+                        >
                             Open
                         </a>
                     </GlassButton>
@@ -38,7 +38,7 @@ export default function CV() {
                 <iframe
                     src={CVNonAnonymizedVer}
                     title="Curriculum Vitae"
-                    className="h-[900px] w-full"
+                    className="h-[75dvh] w-full md:h-[900px]"
                 />
             </div>
         </PageShell>
