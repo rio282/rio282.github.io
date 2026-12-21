@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from "react"
-import { motion } from "framer-motion"
+import { GlassButton } from "@/components/liquid-glass"
 import { useNavigate } from "react-router-dom"
 import { SquareTerminal } from "lucide-react"
+import PageShell from "../components/PageShell"
 
 type CommandOutput = {
     command: string
@@ -300,181 +301,136 @@ export default function Terminal() {
     }
 
     return (
-        <main className="flex-1 overflow-auto bg-background">
-            <div className="mx-auto max-w-7xl p-10">
-                <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4 }}
-                >
-                    <div className="mb-3 flex items-center gap-2 text-sm text-muted-foreground">
-                        <SquareTerminal size={16} />
-                        <span>~/rio282/</span>
-                    </div>
+        <PageShell path="~/rio282/" icon={SquareTerminal}>
+            <div
+                ref={terminalRef}
+                onClick={focusTerminal}
+                className="h-162.5 overflow-y-auto rounded-2xl border border-border bg-secondary/85 font-mono text-sm text-secondary-foreground shadow-sm"
+            >
+                {/* window bar */}
+                <div className="sticky top-0 z-10 flex items-center gap-2 border-b border-border bg-secondary px-4 py-3">
+                    <span className="size-3 rounded-full bg-accent" />
+                    <span className="size-3 rounded-full bg-primary" />
+                    <span className="size-3 rounded-full bg-hover" />
+                    <span className="ml-3 text-xs text-muted-foreground">
+                        rio282@github.io — ~/rio282
+                    </span>
+                </div>
 
-                    {/* TODO: make smaller */}
-                    <div
-                        ref={terminalRef}
-                        onClick={focusTerminal}
-                        className="
-                            h-162.5
-                            overflow-y-auto
-                            rounded-lg
-                            border
-                            border-border
-                            bg-secondary
-                            p-6
-                            font-mono
-                            text-sm
-                            text-secondary-foreground
-                            shadow-sm
-                        "
-                    >
-                        {/* welcome message */}
-                        <div className="mb-6">
-                            <div className="text-primary">
-                                Welcome to ~/rio282
-                            </div>
-
-                            <div className="mt-2">
-                                This is an interactive portfolio terminal.
-                            </div>
-
-                            <div>
-                                Type{" "}
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        setInput("help")
-                                        inputRef.current?.focus()
-                                    }}
-                                    className="text-primary underline decoration-dotted underline-offset-4 hover:opacity-80 cursor-pointer"
-                                >
-                                    help
-                                </button>{" "}
-                                to see available commands.
-                            </div>
+                <div className="p-6">
+                    {/* welcome message */}
+                    <div className="mb-6">
+                        <div className="font-semibold text-accent">
+                            Welcome to ~/rio282
                         </div>
 
-                        {/* command output */}
-                        {outputs.map((output, index) => (
-                            <div key={index} className="mb-5">
-                                <div className="flex">
-                                    <span className="mr-2 shrink-0 text-primary">
-                                        ~/rio282 $
-                                    </span>
+                        <div className="mt-2">
+                            This is an interactive portfolio terminal.
+                        </div>
 
-                                    <span>{output.command}</span>
-                                </div>
-
-                                <div className="mt-2 whitespace-pre-wrap">
-                                    {output.lines.map((line, lineIndex) => (
-                                        <div key={lineIndex}>
-                                            {line || "\u00A0"}
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        ))}
-
-                        {/* Current prompt */}
-                        <div className="flex items-center">
-                            <span className="mr-2 shrink-0 text-primary">
-                                ~/rio282 $
-                            </span>
-
-                            <input
-                                ref={inputRef}
-                                value={input}
-                                onChange={(event) => {
-                                    setInput(event.target.value)
-                                    setHistoryIndex(-1)
+                        <div>
+                            Type{" "}
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setInput("help")
+                                    inputRef.current?.focus()
                                 }}
-                                onKeyDown={handleKeyDown}
-                                className="
-                                    min-w-0
-                                    flex-1
-                                    bg-transparent
-                                    text-secondary-foreground
-                                    outline-none
-                                    placeholder:text-muted-foreground
-                                "
-                                autoComplete="off"
-                                autoCapitalize="off"
-                                autoCorrect="off"
-                                spellCheck={false}
-                                aria-label="Terminal command"
-                            />
-
-                            {/* TODO: cursor */}
-                            {/*<span className="ml-1 h-4 w-2 animate-pulse bg-primary" />*/}
+                                className="cursor-pointer text-accent underline decoration-dotted underline-offset-4 hover:opacity-80"
+                            >
+                                help
+                            </button>{" "}
+                            to see available commands.
                         </div>
                     </div>
 
-                    {/* help bar */}
-                    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                        <span>
-                            <kbd className="font-mono text-foreground">
-                                Enter
-                            </kbd>{" "}
-                            execute
-                        </span>
+                    {/* command output */}
+                    {outputs.map((output, index) => (
+                        <div key={index} className="mb-5">
+                            <div className="flex">
+                                <span className="mr-2 shrink-0 text-accent">
+                                    ~/rio282 $
+                                </span>
 
-                        <span>
-                            <kbd className="font-mono text-foreground">↑↓</kbd>{" "}
-                            history
-                        </span>
+                                <span>{output.command}</span>
+                            </div>
 
-                        <span>
-                            <kbd className="font-mono text-foreground">Tab</kbd>{" "}
-                            autocomplete
-                        </span>
-
-                        <span>
-                            <kbd className="font-mono text-foreground">
-                                help
-                            </kbd>{" "}
-                            commands
-                        </span>
-                    </div>
-
-                    {/* TODO: remove */}
-                    {/* command references */}
-                    <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-                        {commands
-                            .filter((command) => command !== "clear")
-                            .map((command) => (
-                                <button
-                                    key={command}
-                                    type="button"
-                                    onClick={() => {
-                                        setInput(command)
-                                        inputRef.current?.focus()
-                                    }}
-                                    className="
-                                        rounded-md
-                                        border
-                                        border-border
-                                        bg-background
-                                        px-3
-                                        py-2
-                                        text-left
-                                        transition-colors
-                                        hover:bg-muted
-                                    "
-                                >
-                                    <div className="font-mono text-sm text-primary">
-                                        {command}
+                            <div className="mt-2 whitespace-pre-wrap">
+                                {output.lines.map((line, lineIndex) => (
+                                    <div key={lineIndex}>
+                                        {line || " "}
                                     </div>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
 
-                                    <div className="mt-1 text-xs text-muted-foreground">
-                                        {commandDescriptions[command]}
-                                    </div>
-                                </button>
-                            ))}
+                    {/* current prompt */}
+                    <div className="flex items-center">
+                        <span className="mr-2 shrink-0 text-accent">
+                            ~/rio282 $
+                        </span>
+
+                        <input
+                            ref={inputRef}
+                            value={input}
+                            onChange={(event) => {
+                                setInput(event.target.value)
+                                setHistoryIndex(-1)
+                            }}
+                            onKeyDown={handleKeyDown}
+                            className="min-w-0 flex-1 bg-transparent text-secondary-foreground caret-accent outline-none placeholder:text-muted-foreground"
+                            autoComplete="off"
+                            autoCapitalize="off"
+                            autoCorrect="off"
+                            spellCheck={false}
+                            aria-label="Terminal command"
+                        />
                     </div>
-                </motion.div>
+                </div>
             </div>
-        </main>
+
+            {/* help bar */}
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                <span>
+                    <kbd className="font-mono text-foreground">Enter</kbd>{" "}
+                    execute
+                </span>
+
+                <span>
+                    <kbd className="font-mono text-foreground">↑↓</kbd>{" "}
+                    history
+                </span>
+
+                <span>
+                    <kbd className="font-mono text-foreground">Tab</kbd>{" "}
+                    autocomplete
+                </span>
+
+                <span>
+                    <kbd className="font-mono text-foreground">help</kbd>{" "}
+                    commands
+                </span>
+            </div>
+
+            {/* quick commands */}
+            <div className="mt-8 flex flex-wrap gap-3">
+                {commands
+                    .filter((command) => command !== "clear")
+                    .map((command) => (
+                        <GlassButton
+                            key={command}
+                            size="lg"
+                            title={commandDescriptions[command]}
+                            onClick={() => {
+                                setInput(command)
+                                inputRef.current?.focus()
+                            }}
+                        >
+                            {command}
+                        </GlassButton>
+                    ))}
+            </div>
+        </PageShell>
     )
 }

@@ -24,6 +24,8 @@ body,
 
     --color-border: #d9c8a0;
     --color-hover: #e3cf9f;
+
+    --color-accent: #d9a85f;
 }
 
 @theme {
@@ -41,6 +43,8 @@ body,
 
     --color-border: var(--color-border);
     --color-hover: var(--color-hover);
+
+    --color-accent: var(--color-accent);
 }
 
 * {
@@ -61,17 +65,66 @@ button {
     font: inherit;
 }
 
+/*
+ * The scene the liquid glass bends. Plain CSS gradients on purpose: the glass
+ * paints its backdrop from the DOM and sees background colours, linear and
+ * radial gradients, but not CSS filters, shadows or pseudo-elements.
+ * Warm blobs in the palette colours, plus a faint grid in the border colour
+ * so the refraction at the rims is visible.
+ */
+.glass-backdrop {
+    background-color: var(--color-background);
+    background-image:
+        linear-gradient(rgb(217 200 160 / 0.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(217 200 160 / 0.35) 1px, transparent 1px),
+        radial-gradient(
+            38rem 30rem at 6% -4%,
+            rgb(245 200 75 / 0.7),
+            transparent 70%
+        ),
+        radial-gradient(
+            34rem 28rem at 102% 22%,
+            rgb(217 168 95 / 0.45),
+            transparent 70%
+        ),
+        radial-gradient(
+            30rem 26rem at 58% 62%,
+            rgb(255 240 194 / 0.9),
+            transparent 70%
+        ),
+        radial-gradient(
+            44rem 32rem at 30% 112%,
+            rgb(227 207 159 / 0.75),
+            transparent 70%
+        ),
+        radial-gradient(
+            26rem 22rem at 92% 104%,
+            rgb(245 200 75 / 0.45),
+            transparent 70%
+        );
+    background-size:
+        40px 40px,
+        40px 40px,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%;
+}
+
 ::-webkit-scrollbar {
     width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #efe3bf;
+    background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
     background: #d9a85f;
     border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
 }
 
 ul {

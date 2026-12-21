@@ -1,3 +1,5 @@
 dist
 node_modules
 package-lock.json
+# vendored verbatim from github.com/bilalgursen/liquid-glass, do not reformat
+src/components/liquid-glass

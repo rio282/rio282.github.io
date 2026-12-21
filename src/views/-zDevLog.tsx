@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { motion } from "framer-motion"
-import { FolderGit2 } from "lucide-react"
+import { ArrowUp } from "lucide-react"
+import { GlassButton } from "@/components/liquid-glass"
+import PageShell from "../components/PageShell"
 import { SprintFour } from "./DevLogSections/SprintFour"
 import { SprintOne } from "./DevLogSections/SprintOne"
 import { SprintThree } from "./DevLogSections/SprintThree"
@@ -16,6 +17,18 @@ type Heading = {
 export default function DevLog() {
     const contentRef = useRef<HTMLElement>(null)
     const [headings, setHeadings] = useState<Heading[]>([])
+    const [scrolled, setScrolled] = useState(false)
+
+    useEffect(() => {
+        const scroller = document.getElementById("content")
+        if (!scroller) return
+
+        const onScroll = () => setScrolled(scroller.scrollTop > 600)
+        onScroll()
+
+        scroller.addEventListener("scroll", onScroll, { passive: true })
+        return () => scroller.removeEventListener("scroll", onScroll)
+    }, [])
 
     const navigate = useNavigate()
     const goToHeading = (id: string) => {
@@ -85,59 +98,54 @@ export default function DevLog() {
     }, [])
 
     return (
-        <main className="flex-1 overflow-auto bg-background">
-            <div className="mx-auto max-w-6xl p-10">
-                <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4 }}
-                >
-                    <div className="mb-3 flex items-center gap-2 text-sm text-muted-foreground">
-                        <FolderGit2 size={16} />
-                        <span>~/-zdevlog</span>
-                    </div>
+        <PageShell path="~/-zdevlog" title="DevLog" width="6xl">
+            {/* Automatically generated Table of Contents */}
+            <nav className="mb-12 rounded-2xl border border-border bg-secondary/70 p-5">
+                <h2 className="mb-4 text-lg font-semibold text-foreground">
+                    Table of Contents
+                </h2>
 
-                    <h1 className="mb-8 text-5xl font-bold tracking-tight text-foreground">
-                        DevLog
-                    </h1>
+                <ol className="space-y-2">
+                    {headings.map((heading) => (
+                        <li
+                            key={heading.id}
+                            className={heading.level === 3 ? "ml-6" : ""}
+                        >
+                            <a
+                                className="text-muted-foreground transition-colors hover:cursor-pointer hover:text-foreground"
+                                onClick={() => goToHeading(heading.id)}
+                            >
+                                {heading.level === 3 ? "↳ " : ""}
+                                {heading.text}
+                            </a>
+                        </li>
+                    ))}
+                </ol>
+            </nav>
 
-                    {/* Automatically generated Table of Contents */}
-                    <nav className="mb-12 rounded-lg border border-border p-5">
-                        <h2 className="mb-4 text-lg font-semibold text-foreground">
-                            Table of Contents
-                        </h2>
+            <article ref={contentRef} className="space-y-12">
+                <SprintOne />
 
-                        <ol className="space-y-2">
-                            {headings.map((heading) => (
-                                <li
-                                    key={heading.id}
-                                    className={
-                                        heading.level === 3 ? "ml-6" : ""
-                                    }
-                                >
-                                    <a
-                                        className="text-muted-foreground transition-colors hover:text-foreground hover:cursor-pointer"
-                                        onClick={() => goToHeading(heading.id)}
-                                    >
-                                        {heading.level === 3 ? "↳ " : ""}
-                                        {heading.text}
-                                    </a>
-                                </li>
-                            ))}
-                        </ol>
-                    </nav>
+                <SprintTwo />
 
-                    <article ref={contentRef} className="space-y-12">
-                        <SprintOne />
+                <SprintThree />
 
-                        <SprintTwo />
+                <SprintFour />
+            </article>
 
-                        <SprintThree />
-
-                        <SprintFour />
-                    </article>
-                </motion.div>
-            </div>
-        </main>
+            {scrolled && (
+                <GlassButton
+                    size="lg"
+                    aria-label="Back to top"
+                    icon={<ArrowUp />}
+                    className="fixed right-8 bottom-8 z-40 w-12 !px-0"
+                    onClick={() =>
+                        document
+                            .getElementById("content")
+                            ?.scrollTo({ top: 0, behavior: "smooth" })
+                    }
+                />
+            )}
+        </PageShell>
     )
 }

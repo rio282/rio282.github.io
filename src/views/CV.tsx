@@ -1,34 +1,46 @@
-import { motion } from "framer-motion"
-import { FolderGit2 } from "lucide-react"
+import { Download, ExternalLink } from "lucide-react"
+import { GlassButton } from "@/components/liquid-glass"
+import PageShell from "../components/PageShell"
 import CVNonAnonymizedVer from "../assets/docs/cv.pdf"
 
 export default function CV() {
     return (
-        <main className="flex-1 overflow-auto bg-background">
-            <div className="mx-auto max-w-7xl p-10">
-                <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4 }}
-                >
-                    <div className="mb-3 flex items-center gap-2 text-sm text-muted-foreground">
-                        <FolderGit2 size={16} />
-                        <span>~/cv</span>
-                    </div>
+        <PageShell
+            path="~/cv"
+            title="Curriculum Vitae"
+            actions={
+                <>
+                    <GlassButton
+                        asChild
+                        size="lg"
+                        icon={<ExternalLink />}
+                    >
+                        <a href={CVNonAnonymizedVer} target="_blank" rel="noreferrer">
+                            Open
+                        </a>
+                    </GlassButton>
 
-                    <h1 className="mb-5 text-5xl font-bold tracking-tight text-foreground">
-                        Curriculum Vitae
-                    </h1>
-
-                    <div className="mt-8 overflow-hidden rounded-lg border border-border">
-                        <iframe
-                            src={CVNonAnonymizedVer}
-                            title="Curriculum Vitae"
-                            className="h-[900px] w-full"
-                        />
-                    </div>
-                </motion.div>
+                    <GlassButton
+                        asChild
+                        size="lg"
+                        material="tinted"
+                        icon={<Download />}
+                        className="bg-primary text-primary-foreground"
+                    >
+                        <a href={CVNonAnonymizedVer} download>
+                            Download
+                        </a>
+                    </GlassButton>
+                </>
+            }
+        >
+            <div className="overflow-hidden rounded-2xl border border-border bg-secondary/70">
+                <iframe
+                    src={CVNonAnonymizedVer}
+                    title="Curriculum Vitae"
+                    className="h-[900px] w-full"
+                />
             </div>
-        </main>
+        </PageShell>
     )
 }
