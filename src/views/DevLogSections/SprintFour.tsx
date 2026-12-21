@@ -374,7 +374,6 @@ export function SprintFour() {
                     alt="Interaction Logger dashboard"
                     caption="Interaction Logger — Dashboard overview"
                 />
-
             </div>
 
             {/* Camera System */}
@@ -403,8 +402,8 @@ export function SprintFour() {
 
                 <DevlogImage
                     src={images.camera}
-                    alt="Camera system setup"
-                    caption="Camera system — Setup and captured moments"
+                    alt="Camera system photo in simulation mode"
+                    caption="Camera system — Captured moment in simulation mode (Reachy is looking at an empty space)"
                 />
 
                 <p className="text-muted-foreground">
