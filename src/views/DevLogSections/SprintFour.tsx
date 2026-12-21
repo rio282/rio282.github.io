@@ -6,21 +6,26 @@ import {
     Repeat,
     Gauge,
 } from "lucide-react"
-
-// TODO: add sprint 4 image imports
-import proofOfConceptImage from "../../assets/img/devlog/poc.png"
 import { Diagram } from "../../components/mermaid/Diagram.tsx"
 import { ExpoFlowDiagram } from "../../components/mermaid/ExpoFlowDiagram.tsx"
 
+import proofOfConceptImage from "../../assets/img/devlog/poc.png"
+import proofOfConceptIntegratedImage from "../../assets/img/devlog/poc-integrated.png"
+import gitlabCAImage from "../../assets/img/devlog/gitlab-ca.png"
+import pipelineImage from "../../assets/img/devlog/pipeline-ai-ahh.png"
+import dashboardImage from "../../assets/img/devlog/dashboard.png"
+import cameraImage from "../../assets/img/devlog/camera-image.png"
+import researchUIImage from "../../assets/img/devlog/research-ui.png"
+
 const images = {
-    sensorSetup: "",
+    sensorSetup: "", // TODO
     proofOfConcept: proofOfConceptImage,
-    pipeline: "",
-    expoFlow: "",
-    dashboard: "",
-    interactionReplay: "",
-    camera: "",
-    researchUI: "",
+    proofOfConceptIntegrated: proofOfConceptIntegratedImage,
+    pipeline: pipelineImage,
+    dashboard: dashboardImage,
+    camera: cameraImage,
+    researchUI: researchUIImage,
+    gitlabCA: gitlabCAImage,
 }
 
 function DevlogImage({
@@ -67,9 +72,24 @@ export function SprintFour() {
             </p>
 
             <p className="leading-7 text-muted-foreground">
-                This sprint focused on turning my research into working
-                implementations, refining the exposition concept and developing
-                the systems needed to support our interactions.
+                A lot has happened during this sprint, and I worked on many
+                different parts of the project. Rather than documenting every
+                single task, this devlog focuses on the most important
+                developments and milestones. The amount of work is also
+                reflected in the number of commits made during this period:
+            </p>
+
+            <DevlogImage
+                src={images.gitlabCA}
+                alt="GitLab contribution overview showing my commits in this project"
+                caption="GitLab — My commit activity during this project"
+                className="mx-auto max-w-2xl"
+            />
+
+            <p className="leading-7 text-muted-foreground">
+                The start of this sprint focused mostly on turning my research
+                into working implementations, refining the exposition concept
+                and developing the systems needed to support our interactions.
             </p>
 
             {/* Proof of Concept */}
@@ -121,15 +141,15 @@ export function SprintFour() {
                 </p>
 
                 <DevlogImage
-                    src={images.sensorSetup}
-                    alt="Physical sensor setup"
-                    caption="Proof of concept — Sensor setup"
-                />
-
-                <DevlogImage
                     src={images.proofOfConcept}
                     alt="Proof of Concept producing physiological estimates"
                     caption="Proof of Concept — Live physiological estimates"
+                />
+
+                <DevlogImage
+                    src={images.proofOfConceptIntegration}
+                    alt="Proof of Concept Integration into real project"
+                    caption="Proof of concept — Integrated"
                 />
 
                 <figure className={`space-y-2`}>
@@ -185,8 +205,8 @@ export function SprintFour() {
 
                 <DevlogImage
                     src={images.pipeline}
-                    alt="Diagram of the integrated physiological pipeline"
-                    caption="Integrated physiological pipeline"
+                    alt="Diagram of the integrated physiological pipeline (AI-generated image)"
+                    caption="Integrated physiological pipeline (AI-generated image)"
                 />
             </div>
 
@@ -275,7 +295,7 @@ export function SprintFour() {
                         },
                         {
                             icon: MessageCircle,
-                            title: "Speaker",
+                            title: "Speaker / Interlocutor",
                             description: "Who said it: Reachy or the user.",
                         },
                         {
@@ -355,11 +375,6 @@ export function SprintFour() {
                     caption="Interaction Logger — Dashboard overview"
                 />
 
-                <DevlogImage
-                    src={images.interactionReplay}
-                    alt="Conversation replay showing logged interaction data"
-                    caption="Dashboard — Interaction replay"
-                />
             </div>
 
             {/* Camera System */}
