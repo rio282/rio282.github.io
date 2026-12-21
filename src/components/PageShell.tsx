@@ -8,7 +8,7 @@ type PageShellProps = {
     icon?: LucideIcon
     /** Controls shown on the right of the title row. */
     actions?: ReactNode
-    width?: "6xl" | "7xl"
+    width?: "4xl" | "6xl" | "7xl"
     children: ReactNode
 }
 
@@ -22,14 +22,14 @@ export default function PageShell({
 }: PageShellProps) {
     return (
         <div
-            className={`mx-auto px-4 py-6 sm:px-6 md:p-10 ${width === "6xl" ? "max-w-6xl" : "max-w-7xl"}`}
+            className={`mx-auto px-4 py-6 sm:px-6 md:p-10 ${{ "4xl": "max-w-4xl", "6xl": "max-w-6xl", "7xl": "max-w-7xl" }[width]}`}
         >
             <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4 }}
             >
-                <div className="mb-3 flex items-center gap-2 text-sm text-muted-foreground">
+                <div className="mb-3 flex items-center gap-2 font-mono text-sm text-muted-foreground">
                     <Icon size={16} />
                     <span>{path}</span>
                 </div>

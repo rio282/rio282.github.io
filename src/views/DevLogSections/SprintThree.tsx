@@ -60,7 +60,7 @@ export function SprintThree() {
                         href="https://studio.dev.hihva.nl/dark-tech/projects/2026-2027-semester-1/when-robots-know-your-body/research/physiology/physiological-state-research-expanded/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-primary underline underline-offset-4"
+                        className="font-semibold text-caramel underline underline-offset-4"
                     >
                         View the full research
                     </a>

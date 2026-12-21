@@ -98,14 +98,14 @@ export default function DevLog() {
     }, [])
 
     return (
-        <PageShell path="~/-zdevlog" title="DevLog" width="6xl">
+        <PageShell path="~/-zdevlog" title="DevLog" width="4xl">
             {/* Automatically generated Table of Contents */}
-            <nav className="mb-12 rounded-2xl border border-border bg-secondary/70 p-5">
+            <nav className="mb-8 rounded-3xl border border-border bg-secondary/90 p-5 md:p-6">
                 <h2 className="mb-4 text-lg font-semibold text-foreground">
                     Table of Contents
                 </h2>
 
-                <ol className="space-y-2">
+                <ol className="space-y-2 font-mono text-sm">
                     {headings.map((heading) => (
                         <li
                             key={heading.id}
@@ -123,7 +123,11 @@ export default function DevLog() {
                 </ol>
             </nav>
 
-            <article ref={contentRef} className="space-y-12">
+            {/* A solid "paper" panel: long text never sits on the patterned backdrop. */}
+            <article
+                ref={contentRef}
+                className="devlog space-y-12 rounded-3xl border border-border bg-background/95 px-5 py-8 text-[1.0625rem] sm:px-8 md:px-12 md:py-12"
+            >
                 <SprintOne />
 
                 <SprintTwo />

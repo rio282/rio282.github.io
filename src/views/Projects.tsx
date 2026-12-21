@@ -39,7 +39,7 @@ export default function Projects() {
                 <div className="min-w-0 flex-1 overflow-x-auto rounded-2xl border border-border bg-secondary/70">
                     <table className="w-full border-collapse text-sm">
                         <thead>
-                            <tr className="border-b border-border text-left text-xs tracking-wider text-muted-foreground uppercase">
+                            <tr className="border-b border-border text-left font-mono text-xs tracking-wider text-muted-foreground uppercase">
                                 <th className="px-4 py-3 font-medium">
                                     Project
                                 </th>

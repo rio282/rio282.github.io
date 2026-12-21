@@ -305,7 +305,7 @@ export default function Terminal() {
             <div
                 ref={terminalRef}
                 onClick={focusTerminal}
-                className="h-[60dvh] min-h-80 overflow-y-auto md:h-162.5 rounded-2xl border border-border bg-secondary/85 font-mono text-sm text-secondary-foreground shadow-sm"
+                className="h-[60dvh] min-h-80 overflow-y-auto md:h-162.5 rounded-2xl border border-border bg-secondary/95 font-mono text-sm text-secondary-foreground shadow-sm"
             >
                 {/* window bar */}
                 <div className="sticky top-0 z-10 flex items-center gap-2 border-b border-border bg-secondary px-4 py-3">
@@ -320,7 +320,7 @@ export default function Terminal() {
                 <div className="p-6">
                     {/* welcome message */}
                     <div className="mb-6">
-                        <div className="font-semibold text-accent">
+                        <div className="font-semibold text-caramel">
                             Welcome to ~/rio282
                         </div>
 
@@ -336,7 +336,7 @@ export default function Terminal() {
                                     setInput("help")
                                     inputRef.current?.focus()
                                 }}
-                                className="cursor-pointer text-accent underline decoration-dotted underline-offset-4 hover:opacity-80"
+                                className="cursor-pointer font-semibold text-caramel underline decoration-dotted underline-offset-4 hover:opacity-80"
                             >
                                 help
                             </button>{" "}
@@ -348,7 +348,7 @@ export default function Terminal() {
                     {outputs.map((output, index) => (
                         <div key={index} className="mb-5">
                             <div className="flex">
-                                <span className="mr-2 shrink-0 text-accent">
+                                <span className="mr-2 shrink-0 font-semibold text-caramel">
                                     ~/rio282 $
                                 </span>
 
@@ -365,7 +365,7 @@ export default function Terminal() {
 
                     {/* current prompt */}
                     <div className="flex items-center">
-                        <span className="mr-2 shrink-0 text-accent">
+                        <span className="mr-2 shrink-0 font-semibold text-caramel">
                             ~/rio282 $
                         </span>
 
@@ -377,7 +377,7 @@ export default function Terminal() {
                                 setHistoryIndex(-1)
                             }}
                             onKeyDown={handleKeyDown}
-                            className="min-w-0 flex-1 bg-transparent text-secondary-foreground caret-accent outline-none placeholder:text-muted-foreground"
+                            className="min-w-0 flex-1 bg-transparent text-secondary-foreground caret-caramel outline-none placeholder:text-muted-foreground"
                             autoComplete="off"
                             autoCapitalize="off"
                             autoCorrect="off"
@@ -411,7 +411,7 @@ export default function Terminal() {
             </div>
 
             {/* quick commands */}
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3 font-mono">
                 {commands
                     .filter((command) => command !== "clear")
                     .map((command) => (

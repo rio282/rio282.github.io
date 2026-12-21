@@ -104,7 +104,7 @@ export function SprintFour() {
                         href="https://studio.dev.hihva.nl/dark-tech/projects/2026-2027-semester-1/when-robots-know-your-body/research/physiology/physiological-state-research-expanded/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-primary underline underline-offset-4"
+                        className="font-semibold text-caramel underline underline-offset-4"
                     >
                         research
                     </a>{" "}
@@ -132,7 +132,7 @@ export function SprintFour() {
                             href="https://www.ovid.com/jnls/jmss/fulltext/10.4103/jmss.jmss_169_21~classification-of-human-emotional-states-based-on"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-primary underline underline-offset-4"
+                            className="font-semibold text-caramel underline underline-offset-4"
                         >
                             Arousal–Valence model
                         </a>

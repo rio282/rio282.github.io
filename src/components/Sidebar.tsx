@@ -60,7 +60,7 @@ export default function Sidebar() {
     return (
         <>
             {/* Phone top bar */}
-            <header className="relative z-50 flex shrink-0 items-center gap-3 rounded-2xl border border-border/80 bg-secondary/85 py-2 pr-2 pl-4 md:hidden">
+            <header className="relative z-50 flex shrink-0 font-mono items-center gap-3 rounded-2xl border border-border/80 bg-secondary/85 py-2 pr-2 pl-4 md:hidden">
                 <NavLink
                     to="/"
                     onClick={close}
@@ -96,7 +96,7 @@ export default function Sidebar() {
             <aside
                 id="sidebar"
                 inert={hidden}
-                className={`fixed inset-y-3 left-3 z-50 flex w-72 max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-3xl border border-border/80 bg-secondary/95 transition-transform duration-300 ease-out md:static md:z-auto md:max-w-none md:shrink-0 md:translate-x-0 md:bg-secondary/80 md:transition-none ${
+                className={`fixed inset-y-3 left-3 z-50 flex w-72 max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-3xl border font-mono border-border/80 bg-secondary/95 transition-transform duration-300 ease-out md:static md:z-auto md:max-w-none md:shrink-0 md:translate-x-0 md:bg-secondary/80 md:transition-none ${
                     open ? "translate-x-0" : "-translate-x-[calc(100%+1.5rem)]"
                 }`}
             >
@@ -116,7 +116,7 @@ export default function Sidebar() {
                         Filesystem
                     </div>
 
-                    <h1 className="text-lg font-semibold text-secondary-foreground">
+                    <h1 className="font-mono text-lg font-semibold text-secondary-foreground">
                         ~/rio282/
                     </h1>
 
