@@ -147,7 +147,7 @@ export function SprintFour() {
                 />
 
                 <DevlogImage
-                    src={images.proofOfConceptIntegration}
+                    src={images.proofOfConceptIntegrated}
                     alt="Proof of Concept Integration into real project"
                     caption="Proof of concept — Integrated"
                 />
