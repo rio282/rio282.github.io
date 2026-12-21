@@ -1,3 +1,12 @@
+import {
+    Clock3,
+    MessageCircle,
+    HeartPulse,
+    Brain,
+    Repeat,
+    Gauge,
+} from "lucide-react"
+
 // TODO: add sprint 4 image imports
 import proofOfConceptImage from "../../assets/img/devlog/poc.png"
 import { Diagram } from "../../components/mermaid/Diagram.tsx"
@@ -256,31 +265,89 @@ export function SprintFour() {
                     additional information:
                 </p>
 
-                <ul className="list-inside list-disc space-y-2 text-muted-foreground">
-                    <li>Timestamp and conversation text.</li>
-                    <li>Interlocutor (Reachy or user).</li>
-                    <li>Mood estimate and physiological data.</li>
-                    <li>Reachy's interpretation of the interaction.</li>
-                    <li>Conversation Analysis Metrics (CA metrics).</li>
-                    <li>Technical roundtrip timings.</li>
-                </ul>
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {[
+                        {
+                            icon: Clock3,
+                            title: "Conversation",
+                            description:
+                                "Timestamps and every spoken utterance.",
+                        },
+                        {
+                            icon: MessageCircle,
+                            title: "Speaker",
+                            description: "Who said it: Reachy or the user.",
+                        },
+                        {
+                            icon: HeartPulse,
+                            title: "Physiological State",
+                            description: "Mood estimates and sensor data.",
+                        },
+                        {
+                            icon: Brain,
+                            title: "Reachy's Interpretation",
+                            description:
+                                "What Reachy thinks is happening and how it plans to respond.",
+                        },
+                        {
+                            icon: Repeat,
+                            title: "Conversation Dynamics (CA)",
+                            description:
+                                "Speaking time, pauses, interruptions and turn-taking.",
+                        },
+                        {
+                            icon: Gauge,
+                            title: "Technical Timing",
+                            description:
+                                "Roundtrip timings for each interaction step.",
+                        },
+                    ].map((item) => {
+                        const Icon = item.icon
 
-                <p className="text-muted-foreground">
-                    The CA metrics capture turn-taking behaviour, such as
-                    speaking duration, pauses and interruptions.
-                </p>
+                        return (
+                            <div
+                                key={item.title}
+                                className="rounded-lg border border-border bg-muted/30 p-4 transition-colors hover:bg-muted/60"
+                            >
+                                <div className="mb-2 flex items-center gap-2">
+                                    <Icon className="h-5 w-5 text-muted-foreground" />
+                                    <p className="font-semibold text-foreground">
+                                        {item.title}
+                                    </p>
+                                </div>
+                                <p className="text-sm leading-6 text-muted-foreground">
+                                    {item.description}
+                                </p>
+                            </div>
+                        )
+                    })}
+                </div>
 
-                <p className="text-muted-foreground">
-                    Reachy's interpretation combines conversational context with
-                    physiological data to determine what it intends to achieve
-                    or what it believes the user is thinking or feeling.
-                </p>
+                <div className="space-y-3">
+                    <p className="text-muted-foreground">
+                        The Conversation Analysis (CA) metrics help us
+                        understand the rhythm of an interaction:
+                    </p>
 
-                <p className="text-muted-foreground">
-                    We also developed a dashboard that visualizes this data
-                    through an interaction replay system and various graphs and
-                    plots.
-                </p>
+                    <ul className="list-inside list-disc space-y-1 text-muted-foreground">
+                        <li>Who speaks and for how long.</li>
+                        <li>When pauses happen.</li>
+                        <li>When someone interrupts.</li>
+                        <li>How conversational turns are exchanged.</li>
+                    </ul>
+
+                    <p className="text-muted-foreground">
+                        Reachy's interpretation combines the conversation with
+                        physiological data to estimate what the user might be
+                        thinking or feeling, and decide how to respond.
+                    </p>
+
+                    <p className="text-muted-foreground">
+                        We brought all this data together in an interactive
+                        dashboard, where we can replay conversations and explore
+                        the underlying graphs and plots.
+                    </p>
+                </div>
 
                 <DevlogImage
                     src={images.dashboard}
@@ -298,12 +365,13 @@ export function SprintFour() {
             {/* Camera System */}
             <div className="space-y-4">
                 <h3 className="text-xl font-semibold text-foreground">
-                    Camera System
+                    Camera System <i>(Addition to DTExpo)</i>
                 </h3>
 
                 <p className="text-muted-foreground">
-                    The camera system complements the interaction logger by
-                    capturing images during conversations.
+                    The camera system and the interaction logger work together.
+                    The camera system captures images secretly during
+                    conversation.
                 </p>
 
                 <p className="text-muted-foreground">
@@ -331,18 +399,20 @@ export function SprintFour() {
                 </p>
 
                 <p className="text-muted-foreground">
-                    The triggering rules are still experimental. We will explore
-                    additional conditions to determine what works best.
+                    The triggering rules are still quite experimental. We will
+                    explore additional conditions to determine what works best.
                 </p>
             </div>
 
             {/* Next Steps */}
             <div className="space-y-4">
                 <h3 className="text-xl font-semibold text-foreground">
-                    Next Steps
+                    Next Steps till the DTExpo
                 </h3>
 
                 <ul className="list-inside list-disc space-y-2 text-muted-foreground">
+                    <li>Improve & Fine-tune Reachy's behaviour.</li>
+                    <li>Add the provoking question-deviation system.</li>
                     <li>Further test and refine the biometric estimates.</li>
                     <li>
                         Experiment with camera triggers and capture conditions.
